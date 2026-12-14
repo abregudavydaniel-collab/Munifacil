@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Munifácil — Reportes Urbanos Móviles</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Munifácil Inicio">
+        <span class="brand-badge" aria-hidden="true">M</span>
+        <span>Munifácil</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Vecinos</a></li>
+          <li><a href="emprendedores.html">Emprendedores</a></li>
+          <li><a href="ciudadanos.html" aria-current="page">Ciudadanos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-font-size" class="btn btn-outline-light" aria-pressed="false" title="Aumentar tamaño de texto">
+          A+
+        </button>
+        <button type="button" class="btn btn-accent js-open-advisor">
+          Hablar con asesor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-ciu-title">
+      <div class="container hero-content">
+        <span class="tag-pill">Reporte en 20 segundos desde tu celular</span>
+        <h1 id="hero-ciu-title">Sube una foto y reporta incidencias sin llenar 15 campos</h1>
+        <p class="hero-subtitle">
+          Nuestra IA sugiere la categoría y dirección automáticamente; tú siempre puedes editarlas antes de enviar.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 tarjetas en fila -->
+    <section class="section" aria-labelledby="cards-ciu-title">
+      <div class="container">
+        <h2 id="cards-ciu-title" class="section-title">Reportes urbanos inteligentes</h2>
+        <div class="cards-grid">
+          <!-- Tarjeta 1: Interfaz emergente (Reconocimiento de imagen simulado) -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-safe">IA de Visión Simulada</span>
+              <h3>1. Subir foto de incidencia</h3>
+            </div>
+            <p>Sube una imagen o prueba el reconocimiento automático para detectar el problema urbano.</p>
+
+            <div class="upload-area">
+              <label for="photo-upload" class="btn btn-secondary btn-full upload-label">
+                Subir foto (Reconocimiento IA)
+              </label>
+              <input type="file" id="photo-upload" accept="image/*" class="sr-only">
+              <button type="button" id="btn-sim-photo" class="btn btn-outline btn-full">
+                Simular foto de bache en pista
+              </button>
+            </div>
+
+            <div id="photo-preview-status" class="status-note" aria-live="polite">
+              Aún no se ha analizado ninguna imagen.
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Control de usuario sobre detección IA -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-info">Control del usuario</span>
+              <h3>2. Revisar y corregir detección</h3>
+            </div>
+
+            <form id="incident-form">
+              <div class="form-group">
+                <label for="incident-category">Categoría detectada</label>
+                <select id="incident-category" disabled>
+                  <option value="Bache en vía pública">Bache en vía pública</option>
+                  <option value="Luminaria apagada">Luminaria apagada</option>
+                  <option value="Acumulación de residuos">Acumulación de residuos</option>
+                  <option value="Semáforo malogrado">Semáforo malogrado</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="incident-address">Dirección detectada</label>
+                <input type="text" id="incident-address" value="Av. Universitaria cdra. 18 (Ref. Parque Central)" readonly>
+              </div>
+
+              <div class="control-bar">
+                <button type="button" id="btn-cambiar-categoria" class="btn btn-outline btn-sm">
+                  Cambiar categoría
+                </button>
+                <button type="button" id="btn-editar-direccion" class="btn btn-outline btn-sm">
+                  Editar dirección
+                </button>
+              </div>
+
+              <div class="card-actions">
+                <button type="submit" id="btn-enviar-reporte" class="btn btn-accent btn-full">
+                  Enviar reporte urbano
+                </button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Tarjeta 3: Transparencia y soporte -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-info">Compromiso de atención</span>
+              <h3>3. Tiempos y respaldo oficial</h3>
+            </div>
+            <ul class="simple-list">
+              <li>Baches y pistas: <strong>Atención en 48 h</strong></li>
+              <li>Alumbrado público: <strong>Atención en 24 h</strong></li>
+              <li>Residuos sólidos: <strong>Atención en 12 h</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-full js-toggle-source" data-source="Protocolo de Atención de Incidencias Urbanas — Resolución de Gerencia Municipal N.° 088-2025.">
+                Ver fuente oficial
+              </button>
+              <button type="button" class="btn btn-outline btn-full js-open-advisor">
+                Hablar con asesor
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo inferior P3: Confirmación de ticket + Reserva rápida -->
+    <section class="section section-tinted" aria-labelledby="ciu-modules-title">
+      <div class="container">
+        <h2 id="ciu-modules-title" class="section-title">Tu comprobante y reserva exprés</h2>
+        <div class="modules-grid-2">
+          <!-- Confirmación de ticket -->
+          <article class="module-box" aria-live="polite">
+            <span class="badge-safe">Confirmación en tiempo real</span>
+            <h3>Confirmación de ticket</h3>
+            <div id="ticket-panel" class="ticket-card">
+              <p><strong>Estado:</strong> <span id="ticket-status">Listo para registrar</span></p>
+              <p><strong>Código:</strong> <span id="ticket-id">Sin generar aún</span></p>
+              <p><strong>Categoría:</strong> <span id="ticket-cat">—</span></p>
+              <p><strong>Dirección:</strong> <span id="ticket-addr">—</span></p>
+            </div>
+          </article>
+
+          <!-- Reserva rápida -->
+          <article class="module-box">
+            <span class="badge-info">Sin colas presenciales</span>
+            <h3>Reserva rápida de cita</h3>
+            <form id="quick-booking-form">
+              <div class="form-group">
+                <label for="booking-service">Trámite</label>
+                <select id="booking-service">
+                  <option value="Recojo de documento">Recojo rápido de documento (5 min)</option>
+                  <option value="Mesa de partes">Mesa de partes asistida</option>
+                  <option value="Orientación tributaria">Orientación tributaria</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="booking-slot">Horario disponible hoy</label>
+                <select id="booking-slot">
+                  <option value="13:15 (Hora de almuerzo)">13:15 (Hora de almuerzo)</option>
+                  <option value="17:45 (Salida laboral)">17:45 (Salida laboral)</option>
+                  <option value="18:30 (Turno extendido)">18:30 (Turno extendido)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-accent btn-full">Confirmar reserva rápida</button>
+              <div id="booking-result" class="alert-box alert-success" role="status" aria-live="polite" hidden></div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Munifácil</strong>
+        <p>Plataforma municipal accesible — Estándar WCAG AA.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Vecinos</a>
+        <a href="emprendedores.html">Emprendedores</a>
+        <a href="ciudadanos.html">Ciudadanos</a>
+        <button type="button" class="link-btn js-open-advisor">Hablar con asesor</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Información</h2>
+        <button type="button" id="btn-close-modal" class="btn btn-outline btn-sm" aria-label="Cerrar ventana">Cerrar</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

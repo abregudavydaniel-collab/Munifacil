@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Munifácil — Vecinos y Arbitrios</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Munifácil Inicio">
+        <span class="brand-badge" aria-hidden="true">M</span>
+        <span>Munifácil</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Vecinos</a></li>
+          <li><a href="emprendedores.html">Emprendedores</a></li>
+          <li><a href="ciudadanos.html">Ciudadanos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-font-size" class="btn btn-outline-light" aria-pressed="false" title="Aumentar tamaño de texto">
+          A+
+        </button>
+        <button type="button" class="btn btn-accent js-open-advisor">
+          Hablar con asesor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <span class="tag-pill">Atención clara y sin letra chica</span>
+        <h1 id="hero-title">Paga tus arbitrios sin miedo a cobros dobles</h1>
+        <p class="hero-subtitle">
+          Confirmación inmediata en pantalla, lenguaje sencillo y ayuda humana en un clic.
+        </p>
+
+        <!-- Interfaz emergente: Búsqueda por voz simulada con campo editable -->
+        <form id="voice-search-form" class="voice-search-box" role="search" aria-label="Búsqueda por voz o texto">
+          <label for="voice-input" class="sr-only">¿Qué trámite municipal buscas?</label>
+          <input
+            type="text"
+            id="voice-input"
+            name="q"
+            placeholder="Ej.: Pagar arbitrios de marzo o ver mi predial..."
+            autocomplete="off"
+          >
+          <button type="button" id="btn-voice-sim" class="btn btn-secondary" aria-pressed="false">
+            Dictar por voz
+          </button>
+          <button type="submit" class="btn btn-accent">Buscar</button>
+        </form>
+        <p id="voice-status" class="status-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 3 tarjetas en fila -->
+    <section class="section" aria-labelledby="cards-vecinos-title">
+      <div class="container">
+        <h2 id="cards-vecinos-title" class="section-title">Trámites rápidos para vecinos</h2>
+        <div class="cards-grid">
+          <!-- Tarjeta 1: Prevención de doble cobro -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-safe">Protección anti doble cobro</span>
+              <h3>Pago de Arbitrios</h3>
+            </div>
+            <p>Periodo: <strong>Marzo 2026</strong> — Predio: <span id="predio-label">Jr. Los Pinos 420</span></p>
+            <p class="price-display">S/ 84.50</p>
+
+            <div id="edit-predio-box" class="inline-edit" hidden>
+              <label for="input-predio">Corregir dirección del predio</label>
+              <input type="text" id="input-predio" value="Jr. Los Pinos 420">
+              <button type="button" id="btn-save-predio" class="btn btn-secondary btn-sm">Guardar dato</button>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" id="btn-pagar-ahora" class="btn btn-accent btn-full">
+                Pagar ahora
+              </button>
+              <button type="button" id="btn-corregir-predio" class="btn btn-outline btn-full">
+                Corregir datos
+              </button>
+            </div>
+
+            <div id="pago-confirmacion" class="alert-box alert-success" role="status" aria-live="polite" hidden></div>
+          </article>
+
+          <!-- Tarjeta 2: Constancia y fuentes -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-info">Transparencia</span>
+              <h3>Estado de Cuenta Predial</h3>
+            </div>
+            <p>Revisa tus pagos anteriores sin códigos confusos. Descarga tu constancia verificada con sello digital.</p>
+            <ul class="simple-list">
+              <li>Enero 2026: <strong>Pagado (Recibo #00412)</strong></li>
+              <li>Febrero 2026: <strong>Pagado (Recibo #00589)</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-full js-toggle-source" data-source="Ordenanza Municipal N.° 412-2025-MDP — Régimen Tributario de Arbitrios y Cronograma de Vencimientos.">
+                Ver fuente oficial
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Control humano -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-info">Soporte humano</span>
+              <h3>Asistencia Preferencial</h3>
+            </div>
+            <p>¿Prefieres que una persona revise tu recibo contigo? Te llamamos o te atendemos por videollamada sin colas.</p>
+            <ul class="simple-list">
+              <li>Atención prioritaria a adultos mayores</li>
+              <li>Tiempo promedio de respuesta: 2 min</li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn btn-accent btn-full js-open-advisor">
+                Hablar con asesor
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo inferior P1: Traductor IA -->
+    <section class="section section-tinted" aria-labelledby="translator-title">
+      <div class="container">
+        <div class="module-box">
+          <div class="module-head">
+            <div>
+              <span class="badge-info">Módulo IA transparente</span>
+              <h2 id="translator-title">Traductor IA de términos municipales</h2>
+              <p>Selecciona un término legal para entenderlo en palabras simples, consultar su definición oficial y su norma.</p>
+            </div>
+          </div>
+
+          <div class="translator-controls">
+            <label for="jargon-select">Elige un término municipal:</label>
+            <select id="jargon-select">
+              <option value="tupa">TUPA (Texto Único de Procedimientos Administrativos)</option>
+              <option value="zonificacion">Zonificación</option>
+              <option value="arbitrios">Arbitrios Municipales</option>
+            </select>
+          </div>
+
+          <div id="translator-output" class="translator-result" aria-live="polite">
+            <p class="plain-text" id="plain-explanation">
+              <strong>En sencillo:</strong> Es la lista oficial de todos los trámites que ofrece la municipalidad, con su precio exacto, requisitos y días máximos de respuesta.
+            </p>
+            <div id="official-term-box" class="official-box" hidden>
+              <strong>Término oficial:</strong>
+              <span id="official-term-text">Texto Único de Procedimientos Administrativos (TUPA): documento de gestión que compendia y sistematiza los procedimientos administrativos y servicios prestados en exclusividad por la entidad.</span>
+            </div>
+          </div>
+
+          <div class="control-bar">
+            <button type="button" id="btn-toggle-official-term" class="btn btn-secondary" aria-expanded="false">
+              Ver término oficial
+            </button>
+            <button type="button" id="btn-translator-source" class="btn btn-outline js-toggle-source" data-source="TUO de la Ley N.° 27444, Art. 43 — Contenido del TUPA y Ordenanza N.° 501-2025.">
+              Ver fuente oficial
+            </button>
+            <button type="button" class="btn btn-accent js-open-advisor">
+              Hablar con asesor
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Munifácil</strong>
+        <p>Plataforma municipal accesible — Estándar WCAG AA.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Vecinos</a>
+        <a href="emprendedores.html">Emprendedores</a>
+        <a href="ciudadanos.html">Ciudadanos</a>
+        <button type="button" class="link-btn js-open-advisor">Hablar con asesor</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal reutilizable para Fuente Oficial y Asesor Humano -->
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Información</h2>
+        <button type="button" id="btn-close-modal" class="btn btn-outline btn-sm" aria-label="Cerrar ventana">Cerrar</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Munifácil — Emprendedores y Licencias</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Munifácil Inicio">
+        <span class="brand-badge" aria-hidden="true">M</span>
+        <span>Munifácil</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Vecinos</a></li>
+          <li><a href="emprendedores.html" aria-current="page">Emprendedores</a></li>
+          <li><a href="ciudadanos.html">Ciudadanos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-font-size" class="btn btn-outline-light" aria-pressed="false" title="Aumentar tamaño de texto">
+          A+
+        </button>
+        <button type="button" class="btn btn-accent js-open-advisor">
+          Hablar con asesor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-emp-title">
+      <div class="container hero-content">
+        <span class="tag-pill">Requisitos claros desde el inicio</span>
+        <h1 id="hero-emp-title">Abre tu negocio sin sorpresas al final del formulario</h1>
+        <p class="hero-subtitle">
+          Verificamos Zonificación y Defensa Civil antes de que llenes tu solicitud de licencia de funcionamiento.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 tarjetas en fila -->
+    <section class="section" aria-labelledby="cards-emp-title">
+      <div class="container">
+        <h2 id="cards-emp-title" class="section-title">Ruta rápida para tu licencia</h2>
+        <div class="cards-grid">
+          <!-- Tarjeta 1: Checklist previo obligatorio -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-safe">Paso 1: Prevención de errores</span>
+              <h3>Requisitos previos obligatorios</h3>
+            </div>
+            <p>Marca lo que ya tienes. Si falta Defensa Civil, el sistema bloquea el envío para evitar rechazos.</p>
+
+            <div class="checklist">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-zonificacion" checked>
+                <span>Zonificación compatible (Comercio Vecinal)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-defensa-civil">
+                <span>Certificado de Defensa Civil (ITSE)</span>
+              </label>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-full js-toggle-source" data-source="D.S. N.° 163-2020-PCM (TUO de la Ley Marco de Licencia de Funcionamiento) y Reglamento ITSE D.S. N.° 002-2018-PCM.">
+                Ver fuente oficial
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Solicitud con bloqueo preventivo -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-info">Paso 2: Solicitud</span>
+              <h3>Licencia de Funcionamiento</h3>
+            </div>
+
+            <form id="license-form" novalidate>
+              <div class="form-group">
+                <label for="biz-name">Nombre comercial</label>
+                <input type="text" id="biz-name" value="Panadería El Sol" readonly>
+              </div>
+              <div class="form-group">
+                <label for="biz-ruc">RUC</label>
+                <input type="text" id="biz-ruc" value="10456789123" readonly>
+              </div>
+
+              <div id="license-blocker" class="alert-box alert-warning" role="alert">
+                <strong>Solicitud bloqueada:</strong> Debes contar con el Certificado de Defensa Civil (ITSE) en el Paso 1 antes de enviar.
+              </div>
+
+              <div class="card-actions">
+                <button type="submit" id="btn-submit-license" class="btn btn-accent btn-full" disabled aria-disabled="true">
+                  Enviar solicitud de licencia
+                </button>
+                <button type="button" id="btn-corregir-negocio" class="btn btn-outline btn-full">
+                  Corregir datos
+                </button>
+              </div>
+              <div id="license-result" class="alert-box alert-success" role="status" aria-live="polite" hidden></div>
+            </form>
+          </article>
+
+          <!-- Tarjeta 3: Costos TUPA transparentes -->
+          <article class="card">
+            <div class="card-header">
+              <span class="badge-info">Paso 3: Transparencia</span>
+              <h3>Costos y plazos TUPA</h3>
+            </div>
+            <ul class="simple-list">
+              <li>Riesgo bajo/medio: <strong>S/ 145.00</strong></li>
+              <li>Plazo legal máximo: <strong>2 días hábiles</strong></li>
+              <li>Inspección ITSE: <strong>Posterior al inicio</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-full js-toggle-source" data-source="TUPA Municipal Vigente — Ítem 14.2: Licencia de Funcionamiento para edificaciones calificadas con nivel de riesgo bajo o medio.">
+                Ver fuente oficial
+              </button>
+              <button type="button" class="btn btn-outline btn-full js-open-advisor">
+                Hablar con asesor
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo inferior P2: Seguimiento + Asistente IA + Privacidad ON/OFF -->
+    <section class="section section-tinted" aria-labelledby="emp-modules-title">
+      <div class="container">
+        <h2 id="emp-modules-title" class="section-title">Control de expediente y asistente</h2>
+        <div class="modules-grid-3">
+          <!-- Seguimiento -->
+          <article class="module-box">
+            <h3>Seguimiento de expediente</h3>
+            <p class="meta-text">Expediente: <strong>#LIC-2026-084</strong></p>
+            <ol class="timeline">
+              <li class="step-done"><strong>1. Zonificación:</strong> Aprobada</li>
+              <li class="step-current" id="step-itse-status"><strong>2. Defensa Civil (ITSE):</strong> Pendiente</li>
+              <li><strong>3. Emisión de licencia:</strong> En espera</li>
+            </ol>
+          </article>
+
+          <!-- Asistente IA con fuentes y derivación humana -->
+          <article class="module-box">
+            <h3>Asistente IA de Licencias</h3>
+            <div id="ai-chat-log" class="chat-log" aria-live="polite">
+              <p class="chat-bubble">
+                <strong>Asistente IA:</strong> Hola. Puedo revisar requisitos de tu giro comercial citando el TUPA oficial.
+              </p>
+            </div>
+            <form id="ai-chat-form" class="chat-form">
+              <label for="ai-question" class="sr-only">Escribe tu consulta sobre licencias</label>
+              <input type="text" id="ai-question" placeholder="Ej.: ¿Necesito extintor para una cafetería?">
+              <button type="submit" class="btn btn-secondary btn-sm">Consultar</button>
+            </form>
+            <div class="control-bar">
+              <button type="button" class="btn btn-outline btn-sm js-toggle-source" data-source="Norma Técnica Peruana NTP 350.043-1 y Matriz de Riesgos ITSE (CENEPRED).">
+                Ver fuente oficial
+              </button>
+              <button type="button" class="btn btn-accent btn-sm js-open-advisor">
+                Hablar con asesor
+              </button>
+            </div>
+          </article>
+
+          <!-- Privacidad ON/OFF -->
+          <article class="module-box">
+            <h3>Privacidad y datos IA</h3>
+            <p>Decide si deseas guardar el historial de consultas para autocompletar futuros trámites de tu negocio.</p>
+            <div class="switch-row">
+              <label for="privacy-toggle" class="switch-label">
+                <strong>Guardar historial en IA:</strong>
+                <span id="privacy-state-text">DESACTIVADO (OFF)</span>
+              </label>
+              <input type="checkbox" id="privacy-toggle" class="toggle-switch" role="switch" aria-checked="false">
+            </div>
+            <p id="privacy-feedback" class="status-note" aria-live="polite">
+              Modo privado activo: tus consultas se borran al cerrar esta página.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Munifácil</strong>
+        <p>Plataforma municipal accesible — Estándar WCAG AA.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Vecinos</a>
+        <a href="emprendedores.html">Emprendedores</a>
+        <a href="ciudadanos.html">Ciudadanos</a>
+        <button type="button" class="link-btn js-open-advisor">Hablar con asesor</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Información</h2>
+        <button type="button" id="btn-close-modal" class="btn btn-outline btn-sm" aria-label="Cerrar ventana">Cerrar</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
